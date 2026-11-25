@@ -16,6 +16,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCompose }) => {
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
 
+  const queueDashboardUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api')
+    .replace(/\/api\/?$/, '') + '/admin/queues';
+
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (profileRef.current && !profileRef.current.contains(event.target as Node)) {
@@ -75,7 +78,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCompose }) => {
 
         <div className="hidden lg:flex items-center space-x-2">
           <a
-            href="http://localhost:5000/admin/queues"
+            href={queueDashboardUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 transition-colors shadow-2xs"
@@ -95,7 +98,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCompose }) => {
           {isAuthenticated ? (
             <>
               <a
-                href="http://localhost:5000/admin/queues"
+                href={queueDashboardUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="lg:hidden inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-semibold text-slate-300 bg-slate-900 border border-slate-800 hover:bg-slate-800 transition-colors"
