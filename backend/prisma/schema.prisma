@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum EmailStatus {
+  SCHEDULED
+  PROCESSING
+  SENT
+  FAILED
+  DELAYED
+}
+
+model User {
+  id               String            @id @default(uuid())
+  email            String            @unique
+  name             String?
+  picture          String?
+  googleId         String?           @unique
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  slackConnections SlackConnection[]
+  emailJobs        EmailJob[]
+
+  @@map("users")
+}
+
+model SlackConnection {
+  id                 String   @id @default(uuid())
+  userId             String
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  teamId             String
+  teamName           String?
+  incomingWebhookUrl String?
+  channel            String?
+  accessToken        String
+  authedUserId       String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@unique([userId, teamId])
+  @@map("slack_connections")
+}
+
+model EmailJob {
+  id                 String      @id @default(uuid())
+  userId             String?
+  user               User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  recipient          String
+  senderEmail        String
+  subject            String
+  body               String
+  scheduledTime      DateTime
+  sentTime           DateTime?
+  status             EmailStatus @default(SCHEDULED)
+  delayMs            Int         @default(2000)
+  hourlyLimit        Int         @default(200)
+  bullJobId          String?     @unique
+  etherealMessageId  String?
+  etherealPreviewUrl String?
+  errorMessage       String?
+  retryCount         Int         @default(0)
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+
+  @@index([status])
+  @@index([scheduledTime])
+  @@index([senderEmail])
+  @@index([userId])
+  @@map("email_jobs")
+}

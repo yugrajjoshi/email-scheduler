@@ -1,0 +1,32 @@
+# Node modules
+node_modules/
+*/node_modules/
+
+# Environment files
+.env
+.env.local
+*.env
+!.env.example
+!*/.env.example
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+*/dist/
+*/build/
+
+# Logs & scratch
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Docker volumes (if any local mounts)
+data/
