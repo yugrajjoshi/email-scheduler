@@ -54,9 +54,6 @@ export const AuthPage: React.FC = () => {
             </>
           )}
         </h2>
-        <p className="mt-2 text-xs sm:text-sm text-slate-400">
-          AI Powered Cold Outreach that Actually Reaches the <span className="italic font-serif text-amber-300">Inbox</span>
-        </p>
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4 sm:px-0">
