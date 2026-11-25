@@ -298,7 +298,7 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
                 <input
                   type="number"
                   min={1}
-                  max={5000}
+                  max={100000}
                   value={hourlyLimit}
                   onChange={(e) => setHourlyLimit(parseInt(e.target.value) || 200)}
                   className="w-full px-2.5 py-1.5 border border-slate-700 rounded-lg text-xs bg-[#181d2e] text-white focus:ring-1 focus:ring-indigo-500 outline-none"
