@@ -61,24 +61,25 @@ export const SentTable: React.FC<SentTableProps> = ({
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden my-6">
-      <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/50">
+    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden my-4 sm:my-6">
+      <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/50">
         <div className="flex items-center gap-2">
-          <span className="font-semibold text-slate-800 text-sm">Dispatched Emails</span>
+          <span className="font-semibold text-slate-800 text-xs sm:text-sm">Dispatched Emails</span>
           <span className="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-xs font-semibold">
             {emails.length}
           </span>
         </div>
         <button
           onClick={onRefresh}
-          className="p-1.5 text-slate-400 hover:text-slate-600 rounded-md hover:bg-slate-200 transition-colors"
+          className="p-1.5 text-slate-400 hover:text-slate-600 rounded-md hover:bg-slate-200 transition-colors cursor-pointer"
           title="Refresh table"
         >
           <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
         </button>
       </div>
 
-      <div className="overflow-x-auto">
+      {/* Desktop Table View */}
+      <div className="hidden md:block overflow-x-auto">
         <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
           <thead className="bg-slate-50 text-slate-500 font-medium text-xs uppercase tracking-wider">
             <tr>
@@ -141,6 +142,54 @@ export const SentTable: React.FC<SentTableProps> = ({
             ))}
           </tbody>
         </table>
+      </div>
+
+      {/* Mobile / Tablet Responsive Cards View */}
+      <div className="block md:hidden divide-y divide-slate-100">
+        {emails.map((job) => (
+          <div key={job.id} className="p-4 space-y-2.5 hover:bg-slate-50/50 transition-colors">
+            <div className="flex items-start justify-between gap-2">
+              <div className="font-semibold text-slate-900 text-sm truncate max-w-[210px] sm:max-w-xs">
+                {job.recipient}
+              </div>
+              <div className="shrink-0">
+                {job.status === 'SENT' ? (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <CheckCircle2 className="w-3 h-3" />
+                    Sent
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200">
+                    <AlertTriangle className="w-3 h-3" />
+                    Failed
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <p className="text-xs text-slate-700 font-medium line-clamp-1">{job.subject}</p>
+
+            <div className="flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
+              <span className="font-mono text-slate-600">Dispatched: {formatDate(job.sentTime)}</span>
+              <span>•</span>
+              <span className="truncate">From: {job.senderEmail}</span>
+            </div>
+
+            {job.etherealPreviewUrl && (
+              <div className="pt-1">
+                <a
+                  href={job.etherealPreviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 w-full px-3 py-1.5 rounded-lg text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition-colors"
+                >
+                  View Email Preview (Ethereal SMTP)
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+            )}
+          </div>
+        ))}
       </div>
     </div>
   );

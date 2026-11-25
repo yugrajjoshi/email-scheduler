@@ -89,24 +89,25 @@ export const ScheduledTable: React.FC<ScheduledTableProps> = ({
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden my-6">
-      <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/50">
+    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden my-4 sm:my-6">
+      <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/50">
         <div className="flex items-center gap-2">
-          <span className="font-semibold text-slate-800 text-sm">Scheduled Queue</span>
+          <span className="font-semibold text-slate-800 text-xs sm:text-sm">Scheduled Queue</span>
           <span className="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-xs font-semibold">
             {emails.length}
           </span>
         </div>
         <button
           onClick={onRefresh}
-          className="p-1.5 text-slate-400 hover:text-slate-600 rounded-md hover:bg-slate-200 transition-colors"
+          className="p-1.5 text-slate-400 hover:text-slate-600 rounded-md hover:bg-slate-200 transition-colors cursor-pointer"
           title="Refresh table"
         >
           <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
         </button>
       </div>
 
-      <div className="overflow-x-auto">
+      {/* Desktop Table View */}
+      <div className="hidden md:block overflow-x-auto">
         <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
           <thead className="bg-slate-50 text-slate-500 font-medium text-xs uppercase tracking-wider">
             <tr>
@@ -146,6 +147,35 @@ export const ScheduledTable: React.FC<ScheduledTableProps> = ({
             ))}
           </tbody>
         </table>
+      </div>
+
+      {/* Mobile / Tablet Responsive Cards View */}
+      <div className="block md:hidden divide-y divide-slate-100">
+        {emails.map((job) => (
+          <div key={job.id} className="p-4 space-y-2 hover:bg-slate-50/50 transition-colors">
+            <div className="flex items-start justify-between gap-2">
+              <div className="font-semibold text-slate-900 text-sm truncate max-w-[210px] sm:max-w-xs">
+                {job.recipient}
+              </div>
+              <div className="shrink-0">{getStatusBadge(job.status)}</div>
+            </div>
+
+            <p className="text-xs text-slate-700 font-medium line-clamp-1">{job.subject}</p>
+
+            <div className="flex flex-wrap items-center gap-y-1 gap-x-3 text-[11px] text-slate-500 pt-1">
+              <span className="inline-flex items-center gap-1 font-mono text-slate-600">
+                <Clock className="w-3 h-3 text-slate-400" />
+                {formatDate(job.scheduledTime)}
+              </span>
+              <span>•</span>
+              <span>{job.delayMs / 1000}s delay</span>
+              <span>•</span>
+              <span>{job.hourlyLimit}/hr cap</span>
+            </div>
+
+            <div className="text-[10px] text-slate-400 truncate">From: {job.senderEmail}</div>
+          </div>
+        ))}
       </div>
     </div>
   );
