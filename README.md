@@ -48,7 +48,7 @@ flowchart TD
     Worker -->|Update index| ES
 ```
 
-### 1. How Scheduling Works (Strictly No Cron)
+### 1. How Scheduling Works
 
 * **Delayed Queue via Redis Sorted Sets**: BullMQ stores delayed jobs in a Redis sorted set (`zset`) where the score corresponds to the execution timestamp (`Date.now() + delayMs`). BullMQ continuously listens for timer expirations internally via Redis pub/sub and atomic Lua scripts. No cron jobs or polling intervals are used.
 * **Exact Timestamp Execution**: When a user selects a target dispatch time, the backend computes the delay:
@@ -111,7 +111,7 @@ flowchart TD
 
 ---
 
-## Features Implemented (Requirement Mapping)
+## Features Implemented
 
 ### Backend Features
 
@@ -161,17 +161,17 @@ flowchart TD
 
 This project supports two setup methods:
 
-1. **Automatic Provisioning (Default - No Setup Required)**:
+1. **Automatic Provisioning**:
    * When `ETHEREAL_USER` and `ETHEREAL_PASS` are left empty, the backend automatically calls `nodemailer.createTestAccount()` on boot.
    * It creates a fresh disposable Ethereal account, logs the credentials to the console, and generates live web preview URLs for every sent email.
-2. **Static Ethereal Account (Optional)**:
+2. **Static Ethereal Account**:
    * Visit [https://ethereal.email/create](https://ethereal.email/create) to generate permanent credentials.
    * Add the credentials to `backend/.env`:
      ```env
      ETHEREAL_USER=your-user@ethereal.email
      ETHEREAL_PASS=your-ethereal-password
      ```
-3. **Production SMTP Mode (Optional)**:
+3. **Production SMTP Mode**:
    * To send to real inboxes instead of Ethereal, supply standard SMTP credentials in `backend/.env`:
      ```env
      SMTP_HOST=smtp.gmail.com
@@ -195,11 +195,11 @@ This project supports two setup methods:
 | `WORKER_CONCURRENCY` | `5` | Number of simultaneous BullMQ jobs processed |
 | `MIN_EMAIL_DELAY_MS` | `2000` | Minimum delay in milliseconds between sends |
 | `MAX_EMAILS_PER_HOUR` | `200` | Default per-sender hourly sending cap |
-| `JWT_SECRET` | `reachinbox-dev-jwt-secret-change-in-prod` | Secret key for signing session tokens |
-| `GOOGLE_CLIENT_ID` | *(Optional)* | Google Cloud OAuth 2.0 Client ID |
-| `SLACK_CLIENT_ID` | *(Optional)* | Slack App OAuth Client ID |
-| `SLACK_CLIENT_SECRET` | *(Optional)* | Slack App OAuth Client Secret |
-| `SLACK_WEBHOOK_URL` | *(Optional)* | Incoming Slack Webhook URL for rate limit alerts |
+| `JWT_SECRET` | `reachinbox-dev-jwt-secret` | Secret key for signing session tokens |
+| `GOOGLE_CLIENT_ID` | `[OAUTH_CLIENT_ID]` | Google Cloud OAuth 2.0 Client ID |
+| `SLACK_CLIENT_ID` | `[SLACK_CLIENT_ID]` | Slack App OAuth Client ID |
+| `SLACK_CLIENT_SECRET` | `[SLACK_CLIENT_SECRET]` | Slack App OAuth Client Secret |
+| `SLACK_WEBHOOK_URL` | `` | Incoming Slack Webhook URL for rate limit alerts |
 | `FRONTEND_URL` | `http://localhost:5173` | Frontend origin for CORS and OAuth redirects |
 
 ### Frontend Environment Variables (`frontend/.env`)
@@ -207,7 +207,7 @@ This project supports two setup methods:
 | Variable | Default Value | Description |
 | :--- | :--- | :--- |
 | `VITE_API_URL` | `http://localhost:5000/api` | Base URL of the backend REST API |
-| `VITE_GOOGLE_CLIENT_ID` | *(Optional)* | Google OAuth Client ID for Google Sign-In button |
+| `VITE_GOOGLE_CLIENT_ID` | `[OAUTH_CLIENT_ID]` | Google OAuth Client ID for Google Sign-In button |
 
 ---
 
@@ -271,41 +271,3 @@ npm run dev
 * **Dashboard Web UI**: `http://localhost:5173`
 
 ---
-
-## Demo Video Recording Guide (< 5 Minutes)
-
-When recording your demonstration walkthrough for submission, use the following sequence:
-
-1. **Architecture Tour (0:00 - 0:45)**:
-   * Show terminal running Docker (`docker ps` showing Postgres, Redis, Elasticsearch).
-   * Open `http://localhost:5000/admin/queues` showing the live `@bull-board/ui` dashboard.
-2. **Scheduling a Campaign (0:45 - 2:00)**:
-   * Open `http://localhost:5173` and log in.
-   * Click **"Compose New Email"**.
-   * Upload a `.csv` lead list or paste multiple recipient addresses.
-   * Set a 2000ms delay, pick a start time, and submit.
-   * Show the emails populated in the **Scheduled Emails** queue table.
-   * Demonstrate the **Campaign / Subject Filter** isolating leads by subject.
-3. **Execution and Ethereal Verification (2:00 - 3:00)**:
-   * Watch the jobs transition from Scheduled to Sent in real time.
-   * Switch to the **Sent Emails** tab.
-   * Click **"View Email"** to open the real rendered email in the Ethereal web sandbox.
-4. **Server Crash Resilience (3:00 - 4:00)**:
-   * Schedule an email 25 seconds in the future.
-   * Stop the backend server with `Ctrl + C` in your terminal.
-   * Show that the server is stopped.
-   * Restart the backend with `npm run dev`.
-   * Show the BullMQ worker reconnecting, picking up the delayed job from Redis, and dispatching it on time with zero duplicates.
-5. **Rate Limiting & Slack Alert (4:00 - 5:00)**:
-   * Set `Hourly Limit = 2` and schedule 3 emails.
-   * Show the 3rd email being marked as `Rate-Limit Delayed` (rescheduled to the next hour window).
-   * Show the live Slack notification received on the configured channel.
-
----
-
-## Assumptions and Trade-Offs
-
-1. **PostgreSQL Port 5433**: Host port 5433 was selected in `docker-compose.yml` to prevent port collisions with any pre-existing local PostgreSQL instances running on default port 5432.
-2. **Elasticsearch Non-Blocking Fallback**: If Elasticsearch is offline or restarting, email scheduling and dispatch continue uninterrupted; search operations gracefully return database fallback results.
-3. **Ethereal Mailer Default**: Ethereal Email is used as the default provider to satisfy ReachInbox's evaluation requirements for safe email inspection, while `backend/src/config/mailer.ts` provides a complete drop-in switch to production SMTP via `SMTP_HOST`.
-4. **Pure ASCII Policy**: All code, comments, user interface badges, and documentation strictly use standard ASCII and SVG icons to maintain a clean codebase.
