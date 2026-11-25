@@ -17,8 +17,18 @@ export async function checkAndIncrementRateLimit(
     await redisClient.expire(key, 3600);
   }
 
+  if (count > hourlyLimit) {
+    // Decrement so unsent rescheduled emails do not artificially inflate the hourly count
+    await redisClient.decr(key);
+    return {
+      allowed: false,
+      count: count - 1,
+      limit: hourlyLimit,
+    };
+  }
+
   return {
-    allowed: count <= hourlyLimit,
+    allowed: true,
     count,
     limit: hourlyLimit,
   };
