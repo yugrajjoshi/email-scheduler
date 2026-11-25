@@ -32,7 +32,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           const parsedUser: User = JSON.parse(storedUser);
           setUser(parsedUser);
 
-          // Verify with backend if real token
+          // Verify session with backend
           if (!storedToken.startsWith('guest-token-')) {
             const me = await api.getMe();
             if (me) {

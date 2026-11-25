@@ -9,10 +9,10 @@ export const EMAIL_INDEX = 'email_jobs';
 export async function connectElasticsearch() {
   try {
     await esClient.ping();
-    console.log('✅ Elasticsearch connected');
+    console.log('Elasticsearch connected');
     await ensureIndex();
   } catch (err) {
-    console.warn('⚠️  Elasticsearch not available — search features disabled:', (err as Error).message);
+    console.warn('Elasticsearch unavailable:', (err as Error).message);
   }
 }
 
@@ -36,6 +36,6 @@ async function ensureIndex() {
         },
       },
     });
-    console.log(`✅ Elasticsearch index "${EMAIL_INDEX}" created`);
+    console.log(`Elasticsearch index "${EMAIL_INDEX}" created`);
   }
 }

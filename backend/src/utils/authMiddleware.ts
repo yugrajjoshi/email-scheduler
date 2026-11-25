@@ -26,7 +26,6 @@ export function optionalAuth(req: Request, _res: Response, next: NextFunction) {
       const payload = jwt.verify(header.slice(7), JWT_SECRET) as { id: string; email: string };
       (req as any).user = payload;
     } catch {
-      // Invalid token — continue without user context
     }
   }
   return next();

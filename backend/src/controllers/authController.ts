@@ -20,7 +20,6 @@ const loginSchema = z.object({
   password: z.string().min(1, 'Password is required'),
 });
 
-// POST /api/auth/register — manual email/password account creation
 export async function registerHandler(req: Request, res: Response) {
   try {
     const parsed = registerSchema.safeParse(req.body);
@@ -40,7 +39,6 @@ export async function registerHandler(req: Request, res: Response) {
     const hashedPassword = await bcrypt.hash(password, 10);
     const picture = existingUser?.picture || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(name)}`;
 
-    // If account was previously created via Google without a password, link the password
     const user = await prisma.user.upsert({
       where: { email },
       update: {
@@ -76,7 +74,6 @@ export async function registerHandler(req: Request, res: Response) {
   }
 }
 
-// POST /api/auth/login — manual email/password login
 export async function loginHandler(req: Request, res: Response) {
   try {
     const parsed = loginSchema.safeParse(req.body);
@@ -95,7 +92,7 @@ export async function loginHandler(req: Request, res: Response) {
     if (!user.password) {
       return res.status(400).json({
         success: false,
-        error: 'This account was created with Google. Please use "Sign in with Google" or set a password by signing up.',
+        error: 'This account was created with Google. Please sign in with Google or sign up with a password.',
       } as ApiResponse);
     }
 
@@ -138,7 +135,6 @@ export async function googleAuthHandler(req: Request, res: Response) {
     const payload = ticket.getPayload();
     if (!payload?.email) return res.status(401).json({ success: false, error: 'Invalid Google token' } as ApiResponse);
 
-    // Upsert user
     const user = await prisma.user.upsert({
       where: { email: payload.email },
       update: {
@@ -154,20 +150,17 @@ export async function googleAuthHandler(req: Request, res: Response) {
       },
     });
 
-    // Sign JWT
     const jwtToken = jwt.sign(
       { id: user.id, email: user.email },
       JWT_SECRET,
       { expiresIn: '7d' }
     );
 
-    const userPicture = user.picture || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(user.name || user.email)}`;
-
     return res.json({
       success: true,
       data: {
         token: jwtToken,
-        user: { id: user.id, email: user.email, name: user.name, picture: userPicture },
+        user: { id: user.id, email: user.email, name: user.name, picture: user.picture },
       },
     } as ApiResponse);
   } catch (err) {

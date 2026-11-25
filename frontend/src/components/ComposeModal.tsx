@@ -17,7 +17,7 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
   const [fileName, setFileName] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [scheduledTime, setScheduledTime] = useState(() => {
-    const d = new Date(Date.now() + 60000); // 1 min in future
+    const d = new Date(Date.now() + 60000);
     return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
   });
   const [delaySeconds, setDelaySeconds] = useState(2);
@@ -121,7 +121,6 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
       <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full border border-slate-100 overflow-hidden transform transition-all animate-in fade-in zoom-in-95 duration-200">
-        {/* Header */}
         <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
           <div className="flex items-center gap-2.5 sm:gap-3">
             <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
@@ -140,7 +139,6 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
           </button>
         </div>
 
-        {/* Form Body */}
         <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-3.5 sm:space-y-4 max-h-[82vh] overflow-y-auto">
           {error && (
             <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-700 text-xs font-medium flex items-center gap-2">
@@ -149,7 +147,6 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
             </div>
           )}
 
-          {/* Sender Email */}
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
               Sender Email
@@ -164,7 +161,6 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
             />
           </div>
 
-          {/* Lead Drag & Drop Upload Zone */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -178,7 +174,6 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
               )}
             </div>
 
-            {/* Dropzone */}
             <div
               onDragOver={handleDragOver}
               onDragLeave={handleDragLeave}
@@ -227,7 +222,6 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
               </div>
             )}
 
-            {/* Direct Paste Text Area */}
             <textarea
               rows={2}
               value={rawLeads}
@@ -237,7 +231,6 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
             />
           </div>
 
-          {/* Subject Line */}
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
               Subject Line
@@ -248,11 +241,10 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
               onChange={(e) => setSubject(e.target.value)}
               required
               className="w-full px-3.5 py-2 sm:py-2.5 border border-slate-200 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all placeholder:text-slate-400"
-              placeholder="e.g. Transforming your cold outreach sequences with ReachInbox AI"
+              placeholder="e.g. Transforming your cold outreach sequences with ReachInbox"
             />
           </div>
 
-          {/* Email Body */}
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
               Email Body (HTML supported)
@@ -267,11 +259,9 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
             />
           </div>
 
-          {/* Rate Limiting & Throttling Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 sm:p-4 bg-slate-50/80 border border-slate-200/80 rounded-xl">
-            {/* Start Time */}
             <div>
-              <label className="flex text-xs font-medium text-slate-700 mb-1 flex items-center gap-1">
+              <label className="block text-xs font-medium text-slate-700 mb-1 flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5 text-slate-500" /> Start Time
               </label>
               <input
@@ -283,7 +273,6 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
               />
             </div>
 
-            {/* Delay Between Sends */}
             <div>
               <label className="block text-xs font-medium text-slate-700 mb-1 flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5 text-slate-500" /> Delay / Email
@@ -301,7 +290,6 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
               </div>
             </div>
 
-            {/* Hourly Limit */}
             <div>
               <label className="block text-xs font-medium text-slate-700 mb-1 flex items-center gap-1">
                 <Sliders className="w-3.5 h-3.5 text-slate-500" /> Hourly Limit
@@ -320,7 +308,6 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
             </div>
           </div>
 
-          {/* Footer Actions */}
           <div className="pt-3 border-t border-slate-100 flex items-center justify-end space-x-2.5 sm:space-x-3">
             <button
               type="button"

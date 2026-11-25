@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { GoogleLogin } from '@react-oauth/google';
-import { Mail, Lock, User as UserIcon, Eye, EyeOff, ArrowRight, ShieldCheck, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Mail, Lock, User as UserIcon, Eye, EyeOff, ArrowRight } from 'lucide-react';
 
 export const AuthPage: React.FC = () => {
   const { loginWithGoogle, loginWithPassword, registerWithPassword, loginAsGuest } = useAuth();
@@ -36,7 +36,6 @@ export const AuthPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 via-indigo-50/30 to-slate-100 flex flex-col justify-center py-12 sm:px-6 lg:px-8 font-sans">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        {/* Brand Icon */}
         <div className="inline-flex h-12 w-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-500 items-center justify-center text-white font-bold text-xl shadow-lg shadow-indigo-500/25 mb-4">
           R
         </div>
@@ -50,7 +49,6 @@ export const AuthPage: React.FC = () => {
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4 sm:px-0">
         <div className="bg-white py-8 px-6 sm:px-10 shadow-xl shadow-slate-200/50 rounded-3xl border border-slate-100">
-          {/* Error Alert */}
           {error && (
             <div className="mb-5 p-3.5 bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium rounded-xl flex items-center gap-2 animate-in fade-in">
               <span className="h-1.5 w-1.5 rounded-full bg-rose-500 flex-shrink-0"></span>
@@ -58,7 +56,6 @@ export const AuthPage: React.FC = () => {
             </div>
           )}
 
-          {/* Google Sign In Area */}
           <div className="space-y-3">
             <div className="flex justify-center">
               <GoogleLogin
@@ -75,7 +72,6 @@ export const AuthPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Divider */}
           <div className="relative my-6">
             <div className="absolute inset-0 flex items-center">
               <div className="w-full border-t border-slate-200" />
@@ -85,7 +81,6 @@ export const AuthPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             {mode === 'register' && (
               <div>
@@ -153,79 +148,45 @@ export const AuthPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Submit CTA */}
             <button
               type="submit"
               disabled={loading}
-              className="w-full mt-2 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl shadow-sm text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-60 transition-all cursor-pointer"
+              className="w-full flex justify-center items-center gap-2 py-3 px-4 border border-transparent rounded-xl shadow-md text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all cursor-pointer disabled:opacity-50"
             >
               {loading ? (
-                <>
-                  <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
-                  Processing...
-                </>
-              ) : mode === 'login' ? (
-                <>
-                  Sign In with Password <ArrowRight className="w-4 h-4" />
-                </>
+                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
               ) : (
                 <>
-                  Create Free Account <ArrowRight className="w-4 h-4" />
+                  <span>{mode === 'login' ? 'Sign In' : 'Create Account'}</span>
+                  <ArrowRight className="w-4 h-4" />
                 </>
               )}
             </button>
           </form>
 
-          {/* Switch Mode */}
-          <div className="mt-5 text-center text-xs text-slate-500">
-            {mode === 'login' ? (
-              <>
-                Don't have an account yet?{' '}
-                <button
-                  onClick={() => {
-                    setMode('register');
-                    setError(null);
-                  }}
-                  className="font-semibold text-indigo-600 hover:text-indigo-800 transition-colors cursor-pointer"
-                >
-                  Sign Up
-                </button>
-              </>
-            ) : (
-              <>
-                Already have an account?{' '}
-                <button
-                  onClick={() => {
-                    setMode('login');
-                    setError(null);
-                  }}
-                  className="font-semibold text-indigo-600 hover:text-indigo-800 transition-colors cursor-pointer"
-                >
-                  Sign In
-                </button>
-              </>
-            )}
-          </div>
-
-          {/* Unified Account Feature Badge */}
-          <div className="mt-6 pt-5 border-t border-slate-100 flex items-start gap-2 text-[11px] text-slate-500 leading-relaxed bg-slate-50/60 p-3 rounded-xl border border-slate-100">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
-            <span>
-              <strong>Unified Account Feature:</strong> If you use the same email for password signup and Google login, both automatically merge into the exact same account and data!
+          <div className="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span className="text-slate-500">
+              {mode === 'login' ? "Don't have an account?" : 'Already have an account?'}
             </span>
-          </div>
-
-          {/* Quick Evaluator / Demo Button */}
-          <div className="mt-4 text-center">
             <button
-              onClick={() => loginAsGuest()}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-indigo-600 bg-slate-100 hover:bg-indigo-50 px-3 py-1.5 rounded-lg border border-slate-200 transition-colors cursor-pointer"
-              title="Skip login with 1-click for grading / demo evaluation"
+              onClick={() => {
+                setMode(mode === 'login' ? 'register' : 'login');
+                setError(null);
+              }}
+              className="font-semibold text-indigo-600 hover:text-indigo-700 cursor-pointer"
             >
-              <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
-              1-Click Demo / Evaluator Access
+              {mode === 'login' ? 'Sign up' : 'Log in'}
             </button>
           </div>
+        </div>
+
+        <div className="mt-4 text-center">
+          <button
+            onClick={() => loginAsGuest()}
+            className="text-xs font-semibold text-slate-500 hover:text-indigo-600 underline cursor-pointer"
+          >
+            Quick Evaluator Demo Mode (1-Click Login)
+          </button>
         </div>
       </div>
     </div>

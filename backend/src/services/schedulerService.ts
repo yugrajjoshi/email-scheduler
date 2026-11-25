@@ -4,10 +4,6 @@ import { indexEmail } from '../utils/emailIndexer.js';
 import { ScheduleEmailInput, PaginatedResponse, EmailJobRecord } from '../types/index.js';
 import { EmailStatus } from '@prisma/client';
 
-/**
- * Schedule one email per recipient, using BullMQ delayed jobs.
- * Each job is keyed by its DB UUID for full idempotency.
- */
 export async function scheduleEmails(input: ScheduleEmailInput): Promise<EmailJobRecord[]> {
   const {
     recipients,
@@ -30,7 +26,7 @@ export async function scheduleEmails(input: ScheduleEmailInput): Promise<EmailJo
     const recipient = recipients[i].trim().toLowerCase();
     if (!recipient) continue;
 
-    // ── Create DB record first (idempotency anchor) ────────────────────────
+    // Persist record to database before queuing
     const job = await prisma.emailJob.create({
       data: {
         recipient,
@@ -45,10 +41,9 @@ export async function scheduleEmails(input: ScheduleEmailInput): Promise<EmailJo
       },
     });
 
-    // Stagger jobs: add i * delayMs offset so they don't all fire simultaneously
     const jobDelay = baseDelay + i * delayMs;
 
-    // ── Enqueue BullMQ delayed job (jobId = DB UUID for idempotency) ───────
+    // Unique job ID prevents duplicates on queue recovery
     const bullJob = await emailQueue.add(
       'send-email',
       {
@@ -63,11 +58,10 @@ export async function scheduleEmails(input: ScheduleEmailInput): Promise<EmailJo
       },
       {
         delay: jobDelay,
-        jobId: `email-${job.id}`, // Unique BullMQ job ID prevents duplicates on restart
+        jobId: `email-${job.id}`,
       }
     );
 
-    // Update DB with BullMQ job ID
     await prisma.emailJob.update({
       where: { id: job.id },
       data: { bullJobId: bullJob.id },
@@ -75,7 +69,6 @@ export async function scheduleEmails(input: ScheduleEmailInput): Promise<EmailJo
 
     const record = { ...job, bullJobId: bullJob.id } as unknown as EmailJobRecord;
 
-    // ── Index in Elasticsearch (non-blocking) ─────────────────────────────
     indexEmail({
       ...record,
       scheduledTime: job.scheduledTime.toISOString(),
@@ -99,18 +92,24 @@ export async function getScheduledEmails(
     ...(userId ? { userId } : {}),
   };
 
-  const [data, total] = await Promise.all([
+  const [total, jobs] = await Promise.all([
+    prisma.emailJob.count({ where }),
     prisma.emailJob.findMany({
       where,
       orderBy: { scheduledTime: 'asc' },
       skip: (page - 1) * pageSize,
       take: pageSize,
     }),
-    prisma.emailJob.count({ where }),
   ]);
 
   return {
-    data: data as unknown as EmailJobRecord[],
+    data: jobs.map((j) => ({
+      ...j,
+      scheduledTime: j.scheduledTime.toISOString(),
+      sentTime: j.sentTime?.toISOString(),
+      createdAt: j.createdAt.toISOString(),
+      updatedAt: j.updatedAt.toISOString(),
+    })) as unknown as EmailJobRecord[],
     total,
     page,
     pageSize,
@@ -128,18 +127,24 @@ export async function getSentEmails(
     ...(userId ? { userId } : {}),
   };
 
-  const [data, total] = await Promise.all([
+  const [total, jobs] = await Promise.all([
+    prisma.emailJob.count({ where }),
     prisma.emailJob.findMany({
       where,
       orderBy: { sentTime: 'desc' },
       skip: (page - 1) * pageSize,
       take: pageSize,
     }),
-    prisma.emailJob.count({ where }),
   ]);
 
   return {
-    data: data as unknown as EmailJobRecord[],
+    data: jobs.map((j) => ({
+      ...j,
+      scheduledTime: j.scheduledTime.toISOString(),
+      sentTime: j.sentTime?.toISOString(),
+      createdAt: j.createdAt.toISOString(),
+      updatedAt: j.updatedAt.toISOString(),
+    })) as unknown as EmailJobRecord[],
     total,
     page,
     pageSize,
@@ -149,5 +154,12 @@ export async function getSentEmails(
 
 export async function getEmailById(id: string): Promise<EmailJobRecord | null> {
   const job = await prisma.emailJob.findUnique({ where: { id } });
-  return job as unknown as EmailJobRecord | null;
+  if (!job) return null;
+  return {
+    ...job,
+    scheduledTime: job.scheduledTime.toISOString(),
+    sentTime: job.sentTime?.toISOString(),
+    createdAt: job.createdAt.toISOString(),
+    updatedAt: job.updatedAt.toISOString(),
+  } as unknown as EmailJobRecord;
 }

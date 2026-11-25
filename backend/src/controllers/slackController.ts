@@ -33,7 +33,6 @@ export async function slackCallbackHandler(req: Request, res: Response) {
     const data = await response.json() as any;
     if (!data.ok) throw new Error(data.error);
 
-    // Upsert Slack connection
     await prisma.slackConnection.upsert({
       where: { userId_teamId: { userId, teamId: data.team.id } },
       update: {
@@ -54,7 +53,6 @@ export async function slackCallbackHandler(req: Request, res: Response) {
       },
     });
 
-    // Redirect to frontend success page
     res.redirect(`${process.env.FRONTEND_URL}?slack=connected`);
   } catch (err) {
     console.error('slackCallbackHandler error:', err);

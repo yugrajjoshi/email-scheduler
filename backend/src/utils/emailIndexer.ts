@@ -19,8 +19,7 @@ export async function indexEmail(job: EmailJobRecord): Promise<void> {
       },
     });
   } catch (err) {
-    // Non-fatal — log and continue
-    console.warn('⚠️  Elasticsearch index failed (non-fatal):', (err as Error).message);
+    console.warn('Elasticsearch index error:', (err as Error).message);
   }
 }
 
@@ -35,7 +34,7 @@ export async function updateEmailIndex(
       doc: fields,
     });
   } catch (err) {
-    console.warn('⚠️  Elasticsearch update failed (non-fatal):', (err as Error).message);
+    console.warn('Elasticsearch update error:', (err as Error).message);
   }
 }
 
@@ -61,19 +60,20 @@ export async function searchEmails(
     must.push({ term: { userId } });
   }
 
-  const result = await esClient.search<EmailJobRecord>({
-    index: EMAIL_INDEX,
-    from,
-    size: pageSize,
-    query: { bool: { must } },
-    sort: [{ scheduledTime: { order: 'desc' } }],
-  });
+  try {
+    const res = await esClient.search({
+      index: EMAIL_INDEX,
+      from,
+      size: pageSize,
+      query: { bool: { must } },
+    });
 
-  const hits = result.hits.hits.map((h) => h._source as EmailJobRecord);
-  const total =
-    typeof result.hits.total === 'number'
-      ? result.hits.total
-      : (result.hits.total?.value ?? 0);
+    const hits = (res.hits.hits || []).map((h) => h._source as EmailJobRecord);
+    const total = typeof res.hits.total === 'number' ? res.hits.total : (res.hits.total?.value || 0);
 
-  return { hits, total };
+    return { hits, total };
+  } catch (err) {
+    console.warn('Elasticsearch search error:', (err as Error).message);
+    return { hits: [], total: 0 };
+  }
 }

@@ -1,12 +1,12 @@
 export interface EmailJobData {
-  jobId: string;           // DB record UUID — used for idempotency
+  jobId: string;
   recipient: string;
   senderEmail: string;
   subject: string;
   body: string;
   userId?: string;
-  delayMs: number;         // Minimum delay between sends (ms)
-  hourlyLimit: number;     // Max emails per hour per sender
+  delayMs: number;
+  hourlyLimit: number;
 }
 
 export interface ScheduleEmailInput {
@@ -14,7 +14,7 @@ export interface ScheduleEmailInput {
   senderEmail: string;
   subject: string;
   body: string;
-  scheduledTime: string;   // ISO8601
+  scheduledTime: string;
   delayMs?: number;
   hourlyLimit?: number;
   userId?: string;

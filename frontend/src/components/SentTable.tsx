@@ -48,11 +48,11 @@ export const SentTable: React.FC<SentTableProps> = ({
         </div>
         <h3 className="text-lg font-semibold text-slate-900 mb-1">No sent emails yet</h3>
         <p className="text-sm text-slate-500 max-w-sm mx-auto mb-6">
-          When BullMQ processes scheduled emails via Ethereal SMTP, they will show up here along with live preview links.
+          When BullMQ processes scheduled emails via Ethereal SMTP, they will appear here with preview links.
         </p>
         <button
           onClick={onComposeClick}
-          className="inline-flex items-center px-4 py-2 border border-transparent rounded-lg text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition-colors"
+          className="inline-flex items-center px-4 py-2 border border-transparent rounded-lg text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition-colors cursor-pointer"
         >
           + Compose New Email
         </button>
@@ -78,7 +78,6 @@ export const SentTable: React.FC<SentTableProps> = ({
         </button>
       </div>
 
-      {/* Desktop Table View */}
       <div className="hidden md:block overflow-x-auto">
         <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
           <thead className="bg-slate-50 text-slate-500 font-medium text-xs uppercase tracking-wider">
@@ -88,7 +87,7 @@ export const SentTable: React.FC<SentTableProps> = ({
               <th className="px-6 py-3">Sender</th>
               <th className="px-6 py-3">Sent Time</th>
               <th className="px-6 py-3">Status</th>
-              <th className="px-6 py-3 text-right">Ethereal Preview</th>
+              <th className="px-6 py-3 text-right">Preview</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-200 bg-white">
@@ -129,7 +128,6 @@ export const SentTable: React.FC<SentTableProps> = ({
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition-colors"
-                      title="View real email render on Ethereal fake SMTP"
                     >
                       View Email
                       <ExternalLink className="w-3 h-3" />
@@ -144,7 +142,6 @@ export const SentTable: React.FC<SentTableProps> = ({
         </table>
       </div>
 
-      {/* Mobile / Tablet Responsive Cards View */}
       <div className="block md:hidden divide-y divide-slate-100">
         {emails.map((job) => (
           <div key={job.id} className="p-4 space-y-2.5 hover:bg-slate-50/50 transition-colors">
@@ -155,12 +152,12 @@ export const SentTable: React.FC<SentTableProps> = ({
               <div className="shrink-0">
                 {job.status === 'SENT' ? (
                   <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-                    <CheckCircle2 className="w-3 h-3" />
+                    <CheckCircle2 className="w-3.5 h-3.5" />
                     Sent
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200">
-                    <AlertTriangle className="w-3 h-3" />
+                    <AlertTriangle className="w-3.5 h-3.5" />
                     Failed
                   </span>
                 )}
@@ -171,7 +168,7 @@ export const SentTable: React.FC<SentTableProps> = ({
 
             <div className="flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500">
               <span className="font-mono text-slate-600">Dispatched: {formatDate(job.sentTime)}</span>
-              <span>•</span>
+              <span className="text-slate-300">/</span>
               <span className="truncate">From: {job.senderEmail}</span>
             </div>
 
@@ -183,7 +180,7 @@ export const SentTable: React.FC<SentTableProps> = ({
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-1.5 w-full px-3 py-1.5 rounded-lg text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition-colors"
                 >
-                  View Email Preview (Ethereal SMTP)
+                  View Email Preview
                   <ExternalLink className="w-3 h-3" />
                 </a>
               </div>

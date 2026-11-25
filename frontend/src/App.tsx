@@ -36,7 +36,6 @@ export default function App() {
     }
   }, [slackAlert]);
 
-  // Fetch emails
   const loadData = useCallback(async () => {
     try {
       setLoading(true);
@@ -53,11 +52,10 @@ export default function App() {
     }
   }, []);
 
-  // Initial fetch + auto-poll every 5 seconds for live status transitions
+  // Poll queue and sent tables every 4 seconds
   useEffect(() => {
     loadData();
     const interval = setInterval(() => {
-      // Background silent refresh
       Promise.all([api.getScheduledEmails(1, 100), api.getSentEmails(1, 100)])
         .then(([sRes, sentRes]) => {
           setScheduledEmails(sRes.data || []);
@@ -69,7 +67,7 @@ export default function App() {
     return () => clearInterval(interval);
   }, [loadData]);
 
-  // Elasticsearch search debouncer
+  // Debounce Elasticsearch search query
   useEffect(() => {
     if (!searchQuery.trim()) {
       setSearchResults(null);
@@ -102,24 +100,20 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans">
-      {/* Top Header */}
       <Header onOpenCompose={() => setComposeOpen(true)} />
 
-      {/* Slack Banner */}
       {slackAlert === 'connected' && (
         <div className="bg-emerald-500 text-white text-xs font-semibold px-4 py-2.5 text-center shadow-xs flex items-center justify-center gap-2 animate-in slide-in-from-top-2">
-          <span> Slack workspace successfully connected! Hourly rate-limit breach alerts are now active.</span>
+          <span>Slack workspace connected. Hourly rate limit alerts active.</span>
         </div>
       )}
       {slackAlert === 'error' && (
         <div className="bg-rose-500 text-white text-xs font-semibold px-4 py-2.5 text-center shadow-xs flex items-center justify-center gap-2 animate-in slide-in-from-top-2">
-          <span> Failed to authorize Slack workspace. Please verify client credentials.</span>
+          <span>Failed to authorize Slack workspace. Please check client credentials.</span>
         </div>
       )}
 
-      {/* Main Container */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8">
-        {/* Title & Controls Bar */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
           <div>
             <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Email Dispatcher</h1>
@@ -129,7 +123,6 @@ export default function App() {
           </div>
 
           <div className="w-full md:w-auto">
-            {/* Search Input */}
             <SearchBar
               query={searchQuery}
               onChange={setSearchQuery}
@@ -141,7 +134,6 @@ export default function App() {
           </div>
         </div>
 
-        {/* Quick Stats Metric Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6">
           <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs flex items-center justify-between">
             <div>
@@ -179,7 +171,6 @@ export default function App() {
           </div>
         </div>
 
-        {/* Tab Navigation */}
         <div className="border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <nav className="flex space-x-4 sm:space-x-8" aria-label="Tabs">
             <button
@@ -221,7 +212,6 @@ export default function App() {
             </button>
           </nav>
 
-          {/* Elasticsearch Badge */}
           {searchResults !== null && (
             <div className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200 self-start sm:self-auto">
               <Sparkles className="w-3.5 h-3.5" />
@@ -230,7 +220,6 @@ export default function App() {
           )}
         </div>
 
-        {/* Tables */}
         {searchResults !== null ? (
           <div>
             <div className="mb-2 text-xs font-semibold text-slate-500 uppercase">
@@ -260,7 +249,6 @@ export default function App() {
         )}
       </main>
 
-      {/* Compose Email Modal */}
       <ComposeModal
         isOpen={composeOpen}
         onClose={() => setComposeOpen(false)}

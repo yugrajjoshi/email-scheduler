@@ -20,19 +20,22 @@ export const ScheduledTable: React.FC<ScheduledTableProps> = ({
       case 'SCHEDULED':
         return (
           <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200">
-            ● Scheduled
+            <span className="w-1.5 h-1.5 rounded-full bg-blue-500 mr-1.5" />
+            Scheduled
           </span>
         );
       case 'PROCESSING':
         return (
           <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200 animate-pulse">
-            ● Sending...
+            <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mr-1.5" />
+            Sending...
           </span>
         );
       case 'DELAYED':
         return (
           <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-50 text-purple-700 border border-purple-200" title="Rescheduled to next hour window due to rate limit">
-            ● Rate-Limit Delayed
+            <span className="w-1.5 h-1.5 rounded-full bg-purple-500 mr-1.5" />
+            Delayed
           </span>
         );
       default:
@@ -80,7 +83,7 @@ export const ScheduledTable: React.FC<ScheduledTableProps> = ({
         </p>
         <button
           onClick={onComposeClick}
-          className="inline-flex items-center px-4 py-2 border border-transparent rounded-lg text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition-colors"
+          className="inline-flex items-center px-4 py-2 border border-transparent rounded-lg text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition-colors cursor-pointer"
         >
           + Schedule New Email
         </button>
@@ -106,7 +109,6 @@ export const ScheduledTable: React.FC<ScheduledTableProps> = ({
         </button>
       </div>
 
-      {/* Desktop Table View */}
       <div className="hidden md:block overflow-x-auto">
         <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
           <thead className="bg-slate-50 text-slate-500 font-medium text-xs uppercase tracking-wider">
@@ -138,7 +140,7 @@ export const ScheduledTable: React.FC<ScheduledTableProps> = ({
                   </span>
                 </td>
                 <td className="px-6 py-4 text-slate-500 text-xs whitespace-nowrap">
-                  {job.delayMs / 1000}s delay • {job.hourlyLimit}/hr
+                  {job.delayMs / 1000}s delay / {job.hourlyLimit}/hr
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
                   {getStatusBadge(job.status)}
@@ -149,7 +151,6 @@ export const ScheduledTable: React.FC<ScheduledTableProps> = ({
         </table>
       </div>
 
-      {/* Mobile / Tablet Responsive Cards View */}
       <div className="block md:hidden divide-y divide-slate-100">
         {emails.map((job) => (
           <div key={job.id} className="p-4 space-y-2 hover:bg-slate-50/50 transition-colors">
@@ -162,14 +163,14 @@ export const ScheduledTable: React.FC<ScheduledTableProps> = ({
 
             <p className="text-xs text-slate-700 font-medium line-clamp-1">{job.subject}</p>
 
-            <div className="flex flex-wrap items-center gap-y-1 gap-x-3 text-[11px] text-slate-500 pt-1">
+            <div className="flex flex-wrap items-center gap-y-1 gap-x-2 text-[11px] text-slate-500 pt-1">
               <span className="inline-flex items-center gap-1 font-mono text-slate-600">
                 <Clock className="w-3 h-3 text-slate-400" />
                 {formatDate(job.scheduledTime)}
               </span>
-              <span>•</span>
+              <span className="text-slate-300">/</span>
               <span>{job.delayMs / 1000}s delay</span>
-              <span>•</span>
+              <span className="text-slate-300">/</span>
               <span>{job.hourlyLimit}/hr cap</span>
             </div>
 

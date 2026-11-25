@@ -5,20 +5,14 @@ import {
   slackStatusHandler,
   slackDisconnectHandler,
 } from '../controllers/slackController.js';
-import { authMiddleware } from '../utils/authMiddleware.js';
+import { optionalAuth } from '../utils/authMiddleware.js';
 
 const router = Router();
 
-// GET  /api/slack/connect  — returns Slack OAuth URL
-router.get('/connect', authMiddleware, slackConnectHandler);
-
-// GET  /api/slack/callback — Slack redirects here after OAuth
+router.get('/connect', optionalAuth, slackConnectHandler);
 router.get('/callback', slackCallbackHandler);
-
-// GET  /api/slack/status   — check if user has Slack connected
-router.get('/status', authMiddleware, slackStatusHandler);
-
-// DELETE /api/slack/disconnect
-router.delete('/disconnect', authMiddleware, slackDisconnectHandler);
+router.get('/status', optionalAuth, slackStatusHandler);
+router.post('/disconnect', optionalAuth, slackDisconnectHandler);
+router.delete('/disconnect', optionalAuth, slackDisconnectHandler);
 
 export default router;

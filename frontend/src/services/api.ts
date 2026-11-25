@@ -70,6 +70,6 @@ export const api = {
     return res.data.data;
   },
   disconnectSlack: async (): Promise<void> => {
-    await apiClient.delete('/slack/disconnect');
+    await apiClient.post('/slack/disconnect');
   },
 };
