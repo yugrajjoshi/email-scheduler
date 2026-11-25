@@ -157,7 +157,7 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
               onChange={(e) => setSenderEmail(e.target.value)}
               required
               className="w-full px-3.5 py-2 sm:py-2.5 border border-slate-700/80 rounded-xl bg-[#151928] text-white text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 outline-none transition-all placeholder:text-slate-500"
-              placeholder="e.g. outreach@reachinbox.ai"
+              placeholder="e.g. abc@gmail.com"
             />
           </div>
 
