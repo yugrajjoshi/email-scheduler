@@ -28,16 +28,26 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       if (storedToken && storedUser) {
         setToken(storedToken);
-        setUser(JSON.parse(storedUser));
         try {
+          const parsedUser: User = JSON.parse(storedUser);
+          setUser(parsedUser);
+
           // Verify with backend if real token
           if (!storedToken.startsWith('guest-token-')) {
             const me = await api.getMe();
-            setUser(me);
-            localStorage.setItem('auth_user', JSON.stringify(me));
+            if (me) {
+              const updatedUser: User = {
+                ...parsedUser,
+                ...me,
+                picture: me.picture || parsedUser.picture,
+                name: me.name || parsedUser.name,
+              };
+              setUser(updatedUser);
+              localStorage.setItem('auth_user', JSON.stringify(updatedUser));
+            }
           }
         } catch (err) {
-          console.warn('Session expired or guest mode:', err);
+          console.warn('Session refresh or guest mode fallback:', err);
         }
       }
       setLoading(false);

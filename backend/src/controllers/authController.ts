@@ -110,11 +110,13 @@ export async function loginHandler(req: Request, res: Response) {
       { expiresIn: '7d' }
     );
 
+    const userPicture = user.picture || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(user.name || user.email)}`;
+
     return res.json({
       success: true,
       data: {
         token: jwtToken,
-        user: { id: user.id, email: user.email, name: user.name, picture: user.picture },
+        user: { id: user.id, email: user.email, name: user.name, picture: userPicture },
       },
     } as ApiResponse);
   } catch (err) {
@@ -159,11 +161,13 @@ export async function googleAuthHandler(req: Request, res: Response) {
       { expiresIn: '7d' }
     );
 
+    const userPicture = user.picture || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(user.name || user.email)}`;
+
     return res.json({
       success: true,
       data: {
         token: jwtToken,
-        user: { id: user.id, email: user.email, name: user.name, picture: user.picture },
+        user: { id: user.id, email: user.email, name: user.name, picture: userPicture },
       },
     } as ApiResponse);
   } catch (err) {
@@ -176,14 +180,15 @@ export async function demoAuthHandler(req: Request, res: Response) {
   try {
     const email = req.body?.email || 'demo.user@reachinbox.ai';
     const name = req.body?.name || 'ReachInbox Demo User';
+    const picture = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(name)}`;
 
     const user = await prisma.user.upsert({
       where: { email },
-      update: { name },
+      update: { name, picture },
       create: {
         email,
         name,
-        picture: `https://api.dicebear.com/7.x/avataaars/svg?seed=${name}`,
+        picture,
       },
     });
 
@@ -207,6 +212,39 @@ export async function demoAuthHandler(req: Request, res: Response) {
 }
 
 export async function getMeHandler(req: Request, res: Response) {
-  const user = (req as any).user;
-  return res.json({ success: true, data: user } as ApiResponse);
+  try {
+    const authUser = (req as any).user;
+    if (!authUser?.id) {
+      return res.status(401).json({ success: false, error: 'Unauthorized' } as ApiResponse);
+    }
+
+    const dbUser = await prisma.user.findUnique({
+      where: { id: authUser.id },
+      select: {
+        id: true,
+        email: true,
+        name: true,
+        picture: true,
+      },
+    });
+
+    if (!dbUser) {
+      return res.status(404).json({ success: false, error: 'User not found' } as ApiResponse);
+    }
+
+    const picture = dbUser.picture || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(dbUser.name || dbUser.email)}`;
+
+    return res.json({
+      success: true,
+      data: {
+        id: dbUser.id,
+        email: dbUser.email,
+        name: dbUser.name,
+        picture,
+      },
+    } as ApiResponse);
+  } catch (err) {
+    console.error('getMeHandler error:', err);
+    return res.status(500).json({ success: false, error: 'Failed to fetch user profile' } as ApiResponse);
+  }
 }
