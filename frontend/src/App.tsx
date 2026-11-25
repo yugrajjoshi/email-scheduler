@@ -4,11 +4,14 @@ import { ScheduledTable } from './components/ScheduledTable';
 import { SentTable } from './components/SentTable';
 import { ComposeModal } from './components/ComposeModal';
 import { SearchBar } from './components/SearchBar';
+import { AuthPage } from './components/AuthPage';
+import { useAuth } from './context/AuthContext';
 import { api } from './services/api';
 import { EmailJobRecord } from './types';
 import { Calendar, Send, Sparkles } from 'lucide-react';
 
 export default function App() {
+  const { isAuthenticated, loading: authLoading } = useAuth();
   const [activeTab, setActiveTab] = useState<'scheduled' | 'sent'>('scheduled');
   const [scheduledEmails, setScheduledEmails] = useState<EmailJobRecord[]>([]);
   const [sentEmails, setSentEmails] = useState<EmailJobRecord[]>([]);
@@ -16,6 +19,22 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(false);
   const [composeOpen, setComposeOpen] = useState(false);
+  const [slackAlert, setSlackAlert] = useState<'connected' | 'error' | null>(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('slack') === 'connected') return 'connected';
+    if (params.get('slack') === 'error') return 'error';
+    return null;
+  });
+
+  useEffect(() => {
+    if (slackAlert) {
+      const timer = setTimeout(() => {
+        setSlackAlert(null);
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }, 6000);
+      return () => clearTimeout(timer);
+    }
+  }, [slackAlert]);
 
   // Fetch emails
   const loadData = useCallback(async () => {
@@ -69,10 +88,34 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [searchQuery]);
 
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin"></div>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return <AuthPage />;
+  }
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans">
       {/* Top Header */}
       <Header onOpenCompose={() => setComposeOpen(true)} />
+
+      {/* Slack Banner */}
+      {slackAlert === 'connected' && (
+        <div className="bg-emerald-500 text-white text-xs font-semibold px-4 py-2.5 text-center shadow-xs flex items-center justify-center gap-2 animate-in slide-in-from-top-2">
+          <span> Slack workspace successfully connected! Hourly rate-limit breach alerts are now active.</span>
+        </div>
+      )}
+      {slackAlert === 'error' && (
+        <div className="bg-rose-500 text-white text-xs font-semibold px-4 py-2.5 text-center shadow-xs flex items-center justify-center gap-2 animate-in slide-in-from-top-2">
+          <span> Failed to authorize Slack workspace. Please verify client credentials.</span>
+        </div>
+      )}
 
       {/* Main Container */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">

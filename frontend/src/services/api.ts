@@ -21,6 +21,14 @@ apiClient.interceptors.request.use((config) => {
 
 export const api = {
   // Auth
+  register: async (name: string, email: string, password: string): Promise<{ token: string; user: User }> => {
+    const res = await apiClient.post('/auth/register', { name, email, password });
+    return res.data.data;
+  },
+  login: async (email: string, password: string): Promise<{ token: string; user: User }> => {
+    const res = await apiClient.post('/auth/login', { email, password });
+    return res.data.data;
+  },
   googleLogin: async (credential: string): Promise<{ token: string; user: User }> => {
     const res = await apiClient.post('/auth/google', { token: credential });
     return res.data.data;

@@ -7,6 +7,8 @@ interface AuthContextType {
   token: string | null;
   isAuthenticated: boolean;
   loginWithGoogle: (credential: string) => Promise<void>;
+  loginWithPassword: (email: string, password: string) => Promise<void>;
+  registerWithPassword: (name: string, email: string, password: string) => Promise<void>;
   loginAsGuest: (email?: string, name?: string) => void;
   logout: () => void;
   loading: boolean;
@@ -52,6 +54,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     localStorage.setItem('auth_user', JSON.stringify(res.user));
   };
 
+  const loginWithPassword = async (email: string, password: string) => {
+    const res = await api.login(email, password);
+    setToken(res.token);
+    setUser(res.user);
+    localStorage.setItem('auth_token', res.token);
+    localStorage.setItem('auth_user', JSON.stringify(res.user));
+  };
+
+  const registerWithPassword = async (name: string, email: string, password: string) => {
+    const res = await api.register(name, email, password);
+    setToken(res.token);
+    setUser(res.user);
+    localStorage.setItem('auth_token', res.token);
+    localStorage.setItem('auth_user', JSON.stringify(res.user));
+  };
+
   const loginAsGuest = async (email = 'test.user@reachinbox.ai', name = 'ReachInbox Demo User') => {
     try {
       const res = await api.demoLogin(email, name);
@@ -88,6 +106,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         token,
         isAuthenticated: !!user,
         loginWithGoogle,
+        loginWithPassword,
+        registerWithPassword,
         loginAsGuest,
         logout,
         loading,

@@ -13,9 +13,9 @@ if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma;
 export async function connectDB() {
   try {
     await prisma.$connect();
-    console.log('✅ PostgreSQL connected via Prisma');
+    console.log('PostgreSQL connected via Prisma');
   } catch (err) {
-    console.error('❌ PostgreSQL connection failed:', err);
+    console.error('PostgreSQL connection failed:', err);
     throw err;
   }
 }
