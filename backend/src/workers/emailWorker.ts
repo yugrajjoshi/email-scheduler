@@ -86,7 +86,7 @@ export function startEmailWorker() {
         sentTime: sentTime.toISOString(),
       });
 
-      console.log(`Email sent to ${recipient} | Preview: ${previewUrl}`);
+      console.log(`Email sent to ${recipient}${previewUrl ? ` | Preview: ${previewUrl}` : ''}`);
     },
     {
       connection: redisConnection,
