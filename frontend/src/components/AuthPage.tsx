@@ -34,24 +34,36 @@ export const AuthPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 via-indigo-50/30 to-slate-100 flex flex-col justify-center py-12 sm:px-6 lg:px-8 font-sans">
+    <div className="min-h-screen bg-[#070913] text-slate-100 flex flex-col justify-center py-12 sm:px-6 lg:px-8 font-sans relative overflow-hidden">
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gradient-to-b from-indigo-600/20 via-purple-600/10 to-transparent blur-3xl pointer-events-none -z-10" />
+
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <div className="inline-flex h-12 w-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-500 items-center justify-center text-white font-bold text-xl shadow-lg shadow-indigo-500/25 mb-4">
-          R
+        <div className="inline-flex h-11 w-11 rounded-xl bg-white items-center justify-center text-[#070913] font-bold text-xl shadow-lg shadow-white/5 mb-4">
+          <svg className="w-6 h-6 text-[#070913]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 5a2 2 0 012-2h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5zm3.2 2l5.8 4.64L17.8 7H6.2zm11.8 2.24l-5.4 4.32a1 1 0 01-1.2 0L6 9.24V17h12V9.24z"/>
+          </svg>
         </div>
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-          {mode === 'login' ? 'Welcome back to ReachInbox' : 'Create your ReachInbox account'}
+        <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          {mode === 'login' ? (
+            <>
+              Welcome back to <span className="tracking-wide">REACHINBOX</span>
+            </>
+          ) : (
+            <>
+              Create your <span className="tracking-wide">REACHINBOX</span> account
+            </>
+          )}
         </h2>
-        <p className="mt-2 text-xs sm:text-sm text-slate-500">
-          Production-grade distributed email job scheduler powered by BullMQ
+        <p className="mt-2 text-xs sm:text-sm text-slate-400">
+          AI Powered Cold Outreach that Actually Reaches the <span className="italic font-serif text-amber-300">Inbox</span>
         </p>
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4 sm:px-0">
-        <div className="bg-white py-8 px-6 sm:px-10 shadow-xl shadow-slate-200/50 rounded-3xl border border-slate-100">
+        <div className="bg-[#0f121d]/90 py-8 px-6 sm:px-10 shadow-2xl shadow-black/80 rounded-3xl border border-slate-800 backdrop-blur-md">
           {error && (
-            <div className="mb-5 p-3.5 bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium rounded-xl flex items-center gap-2 animate-in fade-in">
-              <span className="h-1.5 w-1.5 rounded-full bg-rose-500 flex-shrink-0"></span>
+            <div className="mb-5 p-3.5 bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-medium rounded-xl flex items-center gap-2 animate-in fade-in">
+              <span className="h-1.5 w-1.5 rounded-full bg-rose-400 flex-shrink-0"></span>
               <span>{error}</span>
             </div>
           )}
@@ -64,7 +76,7 @@ export const AuthPage: React.FC = () => {
                 }}
                 onError={() => setError('Google sign-in was canceled or failed')}
                 size="large"
-                theme="outline"
+                theme="filled_black"
                 text={mode === 'login' ? 'signin_with' : 'signup_with'}
                 shape="rectangular"
                 width="340"
@@ -74,21 +86,21 @@ export const AuthPage: React.FC = () => {
 
           <div className="relative my-6">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-slate-200" />
+              <div className="w-full border-t border-slate-800" />
             </div>
             <div className="relative flex justify-center text-xs uppercase tracking-wider">
-              <span className="bg-white px-3 text-slate-400 font-medium">or continue with email</span>
+              <span className="bg-[#0f121d] px-3 text-slate-500 font-medium">or continue with email</span>
             </div>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {mode === 'register' && (
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
                   Full Name
                 </label>
                 <div className="relative rounded-xl shadow-2xs">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
                     <UserIcon className="h-4 w-4" />
                   </div>
                   <input
@@ -97,18 +109,18 @@ export const AuthPage: React.FC = () => {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Alex Morgan"
-                    className="block w-full pl-10 pr-3.5 py-2.5 border border-slate-200 rounded-xl text-sm placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+                    className="block w-full pl-10 pr-3.5 py-2.5 border border-slate-700/80 rounded-xl bg-[#151928] text-white text-sm placeholder:text-slate-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all"
                   />
                 </div>
               </div>
             )}
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
                 Email Address
               </label>
               <div className="relative rounded-xl shadow-2xs">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
                   <Mail className="h-4 w-4" />
                 </div>
                 <input
@@ -117,17 +129,17 @@ export const AuthPage: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@company.com"
-                  className="block w-full pl-10 pr-3.5 py-2.5 border border-slate-200 rounded-xl text-sm placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+                  className="block w-full pl-10 pr-3.5 py-2.5 border border-slate-700/80 rounded-xl bg-[#151928] text-white text-sm placeholder:text-slate-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
                 Password
               </label>
               <div className="relative rounded-xl shadow-2xs">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
                   <Lock className="h-4 w-4" />
                 </div>
                 <input
@@ -136,12 +148,12 @@ export const AuthPage: React.FC = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder={mode === 'register' ? 'At least 6 characters' : 'Enter your password'}
-                  className="block w-full pl-10 pr-10 py-2.5 border border-slate-200 rounded-xl text-sm placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+                  className="block w-full pl-10 pr-10 py-2.5 border border-slate-700/80 rounded-xl bg-[#151928] text-white text-sm placeholder:text-slate-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer"
+                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-200 cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -151,7 +163,7 @@ export const AuthPage: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex justify-center items-center gap-2 py-3 px-4 border border-transparent rounded-xl shadow-md text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all cursor-pointer disabled:opacity-50"
+              className="w-full flex justify-center items-center gap-2 py-3 px-4 border border-transparent rounded-xl shadow-md text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all cursor-pointer disabled:opacity-50"
             >
               {loading ? (
                 <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
@@ -164,8 +176,8 @@ export const AuthPage: React.FC = () => {
             </button>
           </form>
 
-          <div className="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span className="text-slate-500">
+          <div className="mt-6 pt-5 border-t border-slate-800 flex items-center justify-between text-xs">
+            <span className="text-slate-400">
               {mode === 'login' ? "Don't have an account?" : 'Already have an account?'}
             </span>
             <button
@@ -173,7 +185,7 @@ export const AuthPage: React.FC = () => {
                 setMode(mode === 'login' ? 'register' : 'login');
                 setError(null);
               }}
-              className="font-semibold text-indigo-600 hover:text-indigo-700 cursor-pointer"
+              className="font-semibold text-indigo-400 hover:text-indigo-300 cursor-pointer"
             >
               {mode === 'login' ? 'Sign up' : 'Log in'}
             </button>
@@ -183,7 +195,7 @@ export const AuthPage: React.FC = () => {
         <div className="mt-4 text-center">
           <button
             onClick={() => loginAsGuest()}
-            className="text-xs font-semibold text-slate-500 hover:text-indigo-600 underline cursor-pointer"
+            className="text-xs font-semibold text-slate-400 hover:text-indigo-300 underline cursor-pointer"
           >
             Quick Evaluator Demo Mode (1-Click Login)
           </button>

@@ -119,21 +119,21 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full border border-slate-100 overflow-hidden transform transition-all animate-in fade-in zoom-in-95 duration-200">
-        <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
+      <div className="bg-[#0f121d] rounded-2xl shadow-2xl max-w-2xl w-full border border-slate-800 overflow-hidden transform transition-all animate-in fade-in zoom-in-95 duration-200">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-800 flex items-center justify-between bg-[#131726]/80">
           <div className="flex items-center gap-2.5 sm:gap-3">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center shadow-sm shrink-0">
               <Mail className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div>
-              <h3 className="text-sm sm:text-base font-semibold text-slate-900">Compose New Email Campaign</h3>
-              <p className="text-[11px] sm:text-xs text-slate-500">Configure lead scheduling, throttling & hourly limits</p>
+              <h3 className="text-sm sm:text-base font-semibold text-white">Compose New Email Campaign</h3>
+              <p className="text-[11px] sm:text-xs text-slate-400">Configure lead scheduling, throttling & hourly limits</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-600 p-1.5 sm:p-2 rounded-lg hover:bg-slate-200/50 transition-colors cursor-pointer"
+            className="text-slate-400 hover:text-slate-200 p-1.5 sm:p-2 rounded-lg hover:bg-slate-800 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -141,14 +141,14 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
 
         <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-3.5 sm:space-y-4 max-h-[82vh] overflow-y-auto">
           {error && (
-            <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-700 text-xs font-medium flex items-center gap-2">
-              <ShieldAlert className="w-4 h-4 flex-shrink-0" />
+            <div className="p-3 bg-rose-500/15 border border-rose-500/30 rounded-xl text-rose-300 text-xs font-medium flex items-center gap-2">
+              <ShieldAlert className="w-4 h-4 flex-shrink-0 text-rose-400" />
               <span>{error}</span>
             </div>
           )}
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
               Sender Email
             </label>
             <input
@@ -156,19 +156,19 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
               value={senderEmail}
               onChange={(e) => setSenderEmail(e.target.value)}
               required
-              className="w-full px-3.5 py-2 sm:py-2.5 border border-slate-200 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all placeholder:text-slate-400"
+              className="w-full px-3.5 py-2 sm:py-2.5 border border-slate-700/80 rounded-xl bg-[#151928] text-white text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 outline-none transition-all placeholder:text-slate-500"
               placeholder="e.g. outreach@reachinbox.ai"
             />
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
                 Recipient Leads
               </label>
               {parsedRecipients.length > 0 && (
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-full border border-emerald-500/30">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                   {parsedRecipients.length} lead{parsedRecipients.length > 1 ? 's' : ''} detected
                 </span>
               )}
@@ -181,8 +181,8 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
               onClick={() => fileInputRef.current?.click()}
               className={`border-2 border-dashed rounded-xl p-3.5 sm:p-4 text-center cursor-pointer transition-colors ${
                 isDragging
-                  ? 'border-indigo-500 bg-indigo-50/50'
-                  : 'border-slate-200 hover:border-indigo-400 bg-slate-50/40 hover:bg-slate-50'
+                  ? 'border-indigo-500 bg-indigo-500/10'
+                  : 'border-slate-800 hover:border-slate-700 bg-[#151928]/60 hover:bg-[#151928]'
               }`}
             >
               <input
@@ -193,20 +193,20 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
                 className="hidden"
               />
               <div className="flex flex-col items-center justify-center gap-1.5">
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center">
                   <Upload className="w-4 h-4" />
                 </div>
-                <div className="text-xs font-medium text-slate-700">
-                  <span className="text-indigo-600 font-semibold">Click to upload</span> or drag and drop CSV / TXT
+                <div className="text-xs font-medium text-slate-200">
+                  <span className="text-indigo-400 font-semibold">Click to upload</span> or drag and drop CSV / TXT
                 </div>
-                <p className="text-[11px] text-slate-400">Comma-separated or newline-delimited emails</p>
+                <p className="text-[11px] text-slate-500">Comma-separated or newline-delimited emails</p>
               </div>
             </div>
 
             {fileName && (
-              <div className="mt-2 flex items-center justify-between px-3 py-1.5 bg-indigo-50/70 border border-indigo-100 rounded-lg text-xs text-indigo-700">
+              <div className="mt-2 flex items-center justify-between px-3 py-1.5 bg-indigo-500/15 border border-indigo-500/30 rounded-lg text-xs text-indigo-300">
                 <span className="flex items-center gap-1.5 truncate">
-                  <FileText className="w-3.5 h-3.5" />
+                  <FileText className="w-3.5 h-3.5 text-indigo-400" />
                   {fileName}
                 </span>
                 <button
@@ -215,7 +215,7 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
                     e.stopPropagation();
                     clearUploadedFile();
                   }}
-                  className="p-1 hover:text-indigo-900 cursor-pointer"
+                  className="p-1 hover:text-white cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -227,12 +227,12 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
               value={rawLeads}
               onChange={handleTextChange}
               placeholder="Or paste emails directly (e.g. john@acme.com, sarah@tech.io)..."
-              className="mt-2 w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs font-mono placeholder:font-sans focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all"
+              className="mt-2 w-full px-3.5 py-2 border border-slate-700/80 rounded-xl bg-[#151928] text-xs font-mono text-slate-200 placeholder:font-sans placeholder:text-slate-500 focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 outline-none transition-all"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
               Subject Line
             </label>
             <input
@@ -240,13 +240,13 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               required
-              className="w-full px-3.5 py-2 sm:py-2.5 border border-slate-200 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all placeholder:text-slate-400"
+              className="w-full px-3.5 py-2 sm:py-2.5 border border-slate-700/80 rounded-xl bg-[#151928] text-white text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 outline-none transition-all placeholder:text-slate-500"
               placeholder="e.g. Transforming your cold outreach sequences with ReachInbox"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
               Email Body (HTML supported)
             </label>
             <textarea
@@ -254,28 +254,28 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
               value={body}
               onChange={(e) => setBody(e.target.value)}
               required
-              className="w-full px-3.5 py-2 sm:py-2.5 border border-slate-200 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all placeholder:text-slate-400"
+              className="w-full px-3.5 py-2 sm:py-2.5 border border-slate-700/80 rounded-xl bg-[#151928] text-white text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 outline-none transition-all placeholder:text-slate-500 font-sans"
               placeholder="Hi {{firstName}},&#10;&#10;We noticed your team is expanding outreach efforts..."
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 sm:p-4 bg-slate-50/80 border border-slate-200/80 rounded-xl">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 sm:p-4 bg-[#131726]/60 border border-slate-800 rounded-xl">
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1 flex items-center gap-1">
-                <Calendar className="w-3.5 h-3.5 text-slate-500" /> Start Time
+              <label className="block text-xs font-medium text-slate-300 mb-1 flex items-center gap-1">
+                <Calendar className="w-3.5 h-3.5 text-slate-400" /> Start Time
               </label>
               <input
                 type="datetime-local"
                 value={scheduledTime}
                 onChange={(e) => setScheduledTime(e.target.value)}
                 required
-                className="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs bg-white focus:ring-1 focus:ring-indigo-500 outline-none"
+                className="w-full px-2.5 py-1.5 border border-slate-700 rounded-lg text-xs bg-[#181d2e] text-white focus:ring-1 focus:ring-indigo-500 outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1 flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5 text-slate-500" /> Delay / Email
+              <label className="block text-xs font-medium text-slate-300 mb-1 flex items-center gap-1">
+                <Clock className="w-3.5 h-3.5 text-slate-400" /> Delay / Email
               </label>
               <div className="flex items-center gap-1.5">
                 <input
@@ -284,15 +284,15 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
                   max={60}
                   value={delaySeconds}
                   onChange={(e) => setDelaySeconds(parseInt(e.target.value) || 0)}
-                  className="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs bg-white focus:ring-1 focus:ring-indigo-500 outline-none"
+                  className="w-full px-2.5 py-1.5 border border-slate-700 rounded-lg text-xs bg-[#181d2e] text-white focus:ring-1 focus:ring-indigo-500 outline-none"
                 />
-                <span className="text-xs text-slate-500 font-medium whitespace-nowrap">sec</span>
+                <span className="text-xs text-slate-400 font-medium whitespace-nowrap">sec</span>
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1 flex items-center gap-1">
-                <Sliders className="w-3.5 h-3.5 text-slate-500" /> Hourly Limit
+              <label className="block text-xs font-medium text-slate-300 mb-1 flex items-center gap-1">
+                <Sliders className="w-3.5 h-3.5 text-slate-400" /> Hourly Limit
               </label>
               <div className="flex items-center gap-1.5">
                 <input
@@ -301,26 +301,26 @@ export const ComposeModal: React.FC<ComposeModalProps> = ({ isOpen, onClose, onS
                   max={5000}
                   value={hourlyLimit}
                   onChange={(e) => setHourlyLimit(parseInt(e.target.value) || 200)}
-                  className="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs bg-white focus:ring-1 focus:ring-indigo-500 outline-none"
+                  className="w-full px-2.5 py-1.5 border border-slate-700 rounded-lg text-xs bg-[#181d2e] text-white focus:ring-1 focus:ring-indigo-500 outline-none"
                 />
-                <span className="text-xs text-slate-500 font-medium whitespace-nowrap">/hr</span>
+                <span className="text-xs text-slate-400 font-medium whitespace-nowrap">/hr</span>
               </div>
             </div>
           </div>
 
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-end space-x-2.5 sm:space-x-3">
+          <div className="pt-3 border-t border-slate-800 flex items-center justify-end space-x-2.5 sm:space-x-3">
             <button
               type="button"
               onClick={onClose}
               disabled={loading}
-              className="px-3.5 sm:px-4 py-2 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+              className="px-3.5 sm:px-4 py-2 border border-slate-700 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:bg-slate-800 transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm disabled:opacity-50 transition-colors flex items-center gap-2 cursor-pointer"
+              className="px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-medium text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 shadow-md shadow-indigo-600/30 disabled:opacity-50 transition-colors flex items-center gap-2 cursor-pointer"
             >
               {loading ? (
                 <>

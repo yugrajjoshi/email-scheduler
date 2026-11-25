@@ -54,17 +54,19 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCompose }) => {
   };
 
   return (
-    <header className="border-b border-slate-200/80 bg-white sticky top-0 z-30 shadow-xs backdrop-blur-md">
+    <header className="border-b border-slate-800/80 bg-[#090b16]/85 sticky top-0 z-30 shadow-md backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
         <div className="flex items-center space-x-2 sm:space-x-3 shrink-0">
-          <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white font-bold text-base sm:text-lg shadow-sm">
-            R
+          <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-white flex items-center justify-center text-[#070913] shadow-md shadow-white/5 shrink-0">
+            <svg className="w-4 h-4 sm:w-5 sm:h-5 text-[#070913]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 5a2 2 0 012-2h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5zm3.2 2l5.8 4.64L17.8 7H6.2zm11.8 2.24l-5.4 4.32a1 1 0 01-1.2 0L6 9.24V17h12V9.24z"/>
+            </svg>
           </div>
           <div>
-            <div className="font-bold text-slate-900 tracking-tight flex items-center gap-1.5 sm:gap-2 text-sm sm:text-base">
-              ReachInbox
-              <span className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-semibold border border-indigo-100 hidden xs:inline-block">
-                Scheduler
+            <div className="font-extrabold text-white tracking-widest flex items-center gap-1.5 sm:gap-2 text-sm sm:text-base">
+              REACHINBOX
+              <span className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 font-semibold border border-indigo-500/30 hidden xs:inline-block tracking-normal font-sans">
+                scheduler
               </span>
             </div>
             <p className="text-[11px] text-slate-400 hidden lg:block">Scale cold outreach with BullMQ & Redis</p>
@@ -76,7 +78,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCompose }) => {
             href="http://localhost:5000/admin/queues"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors shadow-2xs"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 transition-colors shadow-2xs"
             title="Inspect real-time queues, workers, delayed & failed jobs"
           >
             <span className="relative flex h-2 w-2">
@@ -96,7 +98,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCompose }) => {
                 href="http://localhost:5000/admin/queues"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="lg:hidden inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors"
+                className="lg:hidden inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-semibold text-slate-300 bg-slate-900 border border-slate-800 hover:bg-slate-800 transition-colors"
                 title="BullMQ Live Queue Monitor"
               >
                 <span className="relative flex h-2 w-2">
@@ -109,10 +111,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCompose }) => {
               {slackStatus?.connected ? (
                 <button
                   onClick={handleDisconnectSlack}
-                  className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition-colors cursor-pointer"
                   title={`Connected to ${slackStatus.teamName || 'Slack'}. Click to disconnect.`}
                 >
-                  <CheckCircle className="w-3.5 h-3.5 text-emerald-600" />
+                  <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
                   <span className="hidden sm:inline">Slack Connected</span>
                   <span className="sm:hidden text-[11px]">Slack</span>
                 </button>
@@ -120,10 +122,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCompose }) => {
                 <button
                   onClick={handleConnectSlack}
                   disabled={connectingSlack}
-                  className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors shadow-2xs cursor-pointer"
+                  className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 bg-slate-900 border border-slate-800 hover:bg-slate-800 hover:border-slate-700 transition-colors shadow-2xs cursor-pointer"
                   title="Connect Slack for instant rate-limit alerts"
                 >
-                  <MessageSquare className="w-3.5 h-3.5 text-slate-500" />
+                  <MessageSquare className="w-3.5 h-3.5 text-slate-400" />
                   <span className="hidden sm:inline">Connect Slack</span>
                   <span className="sm:hidden text-[11px]">Slack</span>
                 </button>
@@ -131,18 +133,18 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCompose }) => {
 
               <button
                 onClick={onOpenCompose}
-                className="inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 shadow-md shadow-indigo-500/20 focus:outline-hidden transition-all cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 <span className="hidden sm:inline">Compose New Email</span>
                 <span className="sm:hidden">Compose</span>
               </button>
 
-              <div className="relative pl-1 sm:pl-2 border-l border-slate-200" ref={profileRef}>
+              <div className="relative pl-1 sm:pl-2 border-l border-slate-800" ref={profileRef}>
                 <button
                   type="button"
                   onClick={() => setProfileMenuOpen((prev) => !prev)}
-                  className="flex items-center space-x-1.5 p-1 rounded-xl hover:bg-slate-100 transition-colors cursor-pointer focus:outline-hidden"
+                  className="flex items-center space-x-1.5 p-1 rounded-xl hover:bg-slate-800/60 transition-colors cursor-pointer focus:outline-hidden"
                   title="Account menu"
                   aria-expanded={profileMenuOpen}
                 >
@@ -150,24 +152,24 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCompose }) => {
                     <img
                       src={user.picture}
                       alt={user.name || 'User'}
-                      className="h-7 w-7 sm:h-8 sm:w-8 rounded-full ring-2 ring-indigo-500/20 object-cover"
+                      className="h-7 w-7 sm:h-8 sm:w-8 rounded-full ring-2 ring-indigo-500/40 object-cover"
                     />
                   ) : (
-                    <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-slate-200 flex items-center justify-center font-bold text-slate-600 text-xs">
+                    <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center font-bold text-slate-200 text-xs">
                       {user?.name?.[0]?.toUpperCase() || 'U'}
                     </div>
                   )}
                   <div className="hidden xl:block text-left text-xs max-w-[120px]">
-                    <div className="font-semibold text-slate-800 leading-tight truncate">{user?.name || 'User'}</div>
+                    <div className="font-semibold text-slate-200 leading-tight truncate">{user?.name || 'User'}</div>
                     <div className="text-slate-400 text-[11px] truncate">{user?.email}</div>
                   </div>
                   <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${profileMenuOpen ? 'rotate-180' : ''}`} />
                 </button>
 
                 {profileMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-52 bg-white rounded-2xl shadow-xl border border-slate-100 py-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
-                    <div className="px-3.5 py-2 border-b border-slate-100">
-                      <p className="text-xs font-semibold text-slate-800 truncate">{user?.name || 'User'}</p>
+                  <div className="absolute right-0 mt-2 w-52 bg-[#0f121d] rounded-2xl shadow-2xl border border-slate-800 py-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
+                    <div className="px-3.5 py-2 border-b border-slate-800">
+                      <p className="text-xs font-semibold text-slate-200 truncate">{user?.name || 'User'}</p>
                       <p className="text-[11px] text-slate-400 truncate">{user?.email}</p>
                     </div>
 
@@ -178,9 +180,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCompose }) => {
                           setProfileMenuOpen(false);
                           logout();
                         }}
-                        className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer text-left"
+                        className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer text-left"
                       >
-                        <LogOut className="w-3.5 h-3.5 text-rose-500" />
+                        <LogOut className="w-3.5 h-3.5 text-rose-400" />
                         <span>Log out</span>
                       </button>
                     </div>
@@ -192,7 +194,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCompose }) => {
             <div className="flex items-center space-x-2">
               <button
                 onClick={() => loginAsGuest()}
-                className="px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors cursor-pointer"
+                className="px-3.5 py-1.5 text-xs font-semibold text-slate-300 bg-slate-900 border border-slate-800 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
               >
                 Continue as Guest / Demo
               </button>

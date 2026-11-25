@@ -24,12 +24,12 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         value={query}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="block w-full pl-9 pr-9 py-2 border border-slate-300 rounded-xl bg-white text-xs sm:text-sm placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 shadow-2xs transition-all"
+        className="block w-full pl-9 pr-9 py-2 border border-slate-800 rounded-xl bg-[#0f121d] text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/60 shadow-2xs transition-all"
       />
       {query && (
         <button
           onClick={onClear}
-          className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer"
+          className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-200 cursor-pointer"
         >
           <X className="h-4 w-4" />
         </button>
