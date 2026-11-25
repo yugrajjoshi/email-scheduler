@@ -4,22 +4,22 @@ A production-grade, distributed email scheduling service and dashboard built for
 
 ---
 
-## 🌟 Tech Stack
+## Tech Stack
 
 | Layer | Technology | Details |
 | :--- | :--- | :--- |
 | **Backend** | Node.js, Express.js, TypeScript | Clean modular architecture (config, routes, controllers, services, workers, utils) |
-| **Task Queue** | **BullMQ** backed by **Redis** | **Strictly no cron jobs**; delayed queue with Redis persistence & retry backoff |
+| **Task Queue** | **BullMQ** backed by **Redis** | **Strictly no cron jobs**; delayed queue with Redis persistence and retry backoff |
 | **Database** | **PostgreSQL** with **Prisma ORM** | Schema models: `User`, `EmailJob`, `SlackConnection` |
 | **Search Engine** | **Elasticsearch** (v8.13) | Multi-field fuzzy search across subject, recipient, body, and sender |
-| **SMTP Provider** | **Ethereal Email** | Fake SMTP with live clickable web message preview links |
+| **SMTP Delivery** | **Ethereal Email** + **Production SMTP** | Sandbox web preview links by default; optional real SMTP via `SMTP_HOST` |
 | **Queue Monitoring**| **@bull-board/express** | Real-time queue metrics mounted at `/admin/queues` |
-| **Integrations** | **Google OAuth** & **Slack OAuth** | Real Google authentication & live rate-limit breach alerts to Slack |
-| **Frontend** | React (Vite), TypeScript, Tailwind CSS | Figma-inspired UI with lead CSV upload, tabs, and auto-refresh |
+| **Integrations** | **Google OAuth** & **Slack OAuth** | Google authentication and live rate-limit breach alerts to Slack |
+| **Frontend** | React (Vite), TypeScript, Tailwind CSS | ReachInbox cosmic dark UI, CSV lead parsing, subject filtering, live polling |
 
 ---
 
-## 🏗️ Architecture Overview
+## Architecture Overview
 
 ```mermaid
 flowchart TD
@@ -38,16 +38,16 @@ flowchart TD
     Worker -->|Check atomic hourly counter| Redis
     Worker -.->|If limit hit: Reschedule next hour| Redis
     Worker -.->|If limit hit: Send webhook alert| Slack([Slack Channel])
-    Worker -->|If allowed: Send with delay| Ethereal[Ethereal SMTP]
+    Worker -->|If allowed: Send with delay| Mailer[Mailer: Ethereal / SMTP]
     Worker -->|Update status SENT / FAILED| DB
     Worker -->|Update index| ES
 ```
 
 ### 1. How Scheduling Works (Strictly No Cron)
 * When a user schedules an email, the backend calculates the delay in milliseconds:  
-  $$\text{delay} = \max(0, \text{scheduledTime} - \text{Date.now()})$$
+  `delay = Math.max(0, scheduledTime - Date.now())`
 * If multiple leads are uploaded, each job is staggered with provider throttling delay:  
-  $$\text{jobDelay} = \text{baseDelay} + (i \times \text{delayMs})$$
+  `jobDelay = baseDelay + (index * delayMs)`
 * BullMQ places the job in a persistent Redis sorted set. At the exact millisecond, Redis fires the job directly to the active worker.
 
 ### 2. How Persistence on Restart is Handled (Idempotency)
@@ -65,12 +65,12 @@ flowchart TD
 * **Smart Rescheduling (No Dropped Jobs)**:
   * When a sender hits their hourly limit (e.g., 200 emails/hr), the job is **not dropped or marked as failed**.
   * The worker computes milliseconds remaining until the start of the next UTC hour:  
-    $$\text{rescheduleDelay} = \text{nextHourTimestamp} - \text{Date.now()}$$
+    `rescheduleDelay = nextHourTimestamp - Date.now()`
   * The job is re-added to BullMQ with `delay: rescheduleDelay`, its database status is updated to `DELAYED`, and a live alert is dispatched to Slack.
 
 ---
 
-## 🚀 Quickstart & Setup Guide
+## Quickstart & Setup Guide
 
 ### 1. Clone & Environment Configuration
 
@@ -91,6 +91,14 @@ PORT=5000
 WORKER_CONCURRENCY=5
 MIN_EMAIL_DELAY_MS=2000
 MAX_EMAILS_PER_HOUR=200
+```
+
+*(Optional) Production SMTP configuration in `backend/.env`:*
+```env
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your-account@gmail.com
+SMTP_PASS=your-16-char-app-password
 ```
 
 ### 2. Start Infrastructure (Docker)
@@ -124,7 +132,7 @@ npm run dev
 
 ---
 
-## 🎯 Feature Checklist
+## Feature Checklist
 
 ### Backend Requirements
 * [x] **API Endpoints**: `/api/emails/schedule`, `/api/emails/scheduled`, `/api/emails/sent`, `/api/emails/search`
@@ -139,14 +147,16 @@ npm run dev
 * [x] **Auto-Rescheduling**: Pushes rate-limited jobs to next hour window without dropping.
 * [x] **Slack Notifications**: Live alert on hourly limit breach via OAuth or webhook.
 * [x] **Restart Resilience**: Tested server crash & recovery with zero lost or duplicated jobs.
+* [x] **Production SMTP Fallback**: Dual-mode mailer supporting Ethereal web sandbox and live SMTP.
 
 ### Frontend Requirements
-* [x] **Authentication**: Real Google OAuth + 1-click Demo/Guest mode.
+* [x] **Authentication**: Google OAuth + Email/Password + Demo mode with unified user profiles.
 * [x] **Header**: User avatar, email, logout, Slack connection badge, BullMQ link.
 * [x] **Compose Campaign Modal**:
   * Sender, Subject, HTML Body.
   * Drag & drop CSV / TXT lead upload with auto-email count detection.
   * Start time selector, inter-email delay slider/input, hourly limit.
+* [x] **Campaign / Subject Filter**: Dynamic dropdown isolating campaigns with lead counts.
 * [x] **Scheduled Emails Table**: Real-time queue view with statuses (`SCHEDULED`, `PROCESSING`, `DELAYED`).
 * [x] **Sent Emails Table**: Sent/Failed statuses with clickable Ethereal preview URLs.
 * [x] **Full-Text Search Bar**: Debounced live search querying Elasticsearch.
@@ -154,9 +164,9 @@ npm run dev
 
 ---
 
-## 📹 Demo Video Recording Script (< 5 Minutes)
+## Demo Video Recording Guide (< 5 Minutes)
 
-When recording your demo video for submission, follow this exact sequence:
+When recording your demo walkthrough for submission, follow this sequence:
 
 1. **Architecture Tour (0:00 - 0:45)**:
    * Briefly show `docker ps` (Postgres, Redis, Elasticsearch).
@@ -164,27 +174,28 @@ When recording your demo video for submission, follow this exact sequence:
 2. **Scheduling New Campaign (0:45 - 2:00)**:
    * Open `http://localhost:5173`.
    * Click "Compose New Email".
-   * Upload a `.csv` or paste 2–3 email addresses. Show the detected lead count badge.
+   * Upload a `.csv` or paste 2-3 email addresses. Show detected lead count.
    * Set start time to a few seconds in future, delay to 2s, limit to 200/hr.
-   * Click Schedule. Show the jobs appearing in the **Scheduled Emails** table.
+   * Click Schedule. Show jobs appearing in the **Scheduled Emails** table.
+   * Demonstrate the **Campaign Filter Dropdown** grouping by subject.
 3. **Execution & Ethereal SMTP (2:00 - 3:00)**:
-   * Watch the jobs transition from Scheduled → Sent.
+   * Watch jobs transition from Scheduled to Sent.
    * Switch to the **Sent Emails** tab.
-   * Click the **"View Email"** button to open the live Ethereal rendered email in your browser!
+   * Click **"View Email"** to open the live Ethereal rendered email in your browser.
 4. **Server Restart Demonstration (3:00 - 4:00)**:
    * Schedule an email 20 seconds into the future.
    * Stop the backend server in terminal (`Ctrl+C`).
    * Show that the server is stopped (endpoint unreachable).
    * Start the server again (`npm run dev`).
-   * Show that the worker boots up, picks up the delayed job from Redis, and dispatches the email on time!
+   * Show that the worker boots up, picks up the delayed job from Redis, and dispatches the email on time.
 5. **Rate Limiting & Slack Alert (4:00 - 5:00)**:
    * Set a low hourly limit (e.g., 2) and schedule 3 emails.
-   * Show the 3rd email getting marked as `Rate-Limit Delayed` in the UI and the Slack notification firing!
+   * Show the 3rd email getting marked as `Rate-Limit Delayed` in the UI and the Slack notification firing.
 
 ---
 
-## ⚖️ Assumptions & Trade-Offs
+## Assumptions & Trade-Offs
 
 1. **Port 5433 for PostgreSQL**: Host port 5433 was chosen to avoid collisions with any pre-existing local PostgreSQL services on standard port 5432.
 2. **Elasticsearch Graceful Fallback**: If Elasticsearch is unavailable or starting up, the system logs a warning and continues core scheduling without halting email dispatch.
-3. **Ethereal Mailer**: Automatic test account provisioning via `nodemailer.createTestAccount()` allows immediate evaluation without manual SMTP setup, while also supporting custom credentials via `.env`.
+3. **Ethereal Mailer**: Automatic test account provisioning allows immediate evaluation without manual SMTP setup, with seamless switch to production SMTP via `.env`.
