@@ -18,7 +18,7 @@ export async function scheduleEmailHandler(req: Request, res: Response) {
   try {
     const parsed = scheduleSchema.safeParse(req.body);
     if (!parsed.success) {
-      return res.status(400).json({ success: false, error: parsed.error.flatten() } as ApiResponse);
+      return res.status(400).json({ success: false, error: parsed.error.errors[0]?.message || 'Validation error' } as ApiResponse);
     }
 
     const userId = (req as any).user?.id;

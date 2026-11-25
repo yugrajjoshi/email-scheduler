@@ -2,6 +2,7 @@ import { prisma } from '../config/db.js';
 import { emailQueue } from '../config/queue.js';
 import { indexEmail } from '../utils/emailIndexer.js';
 import { ScheduleEmailInput, PaginatedResponse, EmailJobRecord } from '../types/index.js';
+import { EmailStatus } from '@prisma/client';
 
 /**
  * Schedule one email per recipient, using BullMQ delayed jobs.
@@ -94,7 +95,7 @@ export async function getScheduledEmails(
   pageSize = 20
 ): Promise<PaginatedResponse<EmailJobRecord>> {
   const where = {
-    status: { in: ['SCHEDULED', 'PROCESSING', 'DELAYED'] as const },
+    status: { in: [EmailStatus.SCHEDULED, EmailStatus.PROCESSING, EmailStatus.DELAYED] },
     ...(userId ? { userId } : {}),
   };
 
@@ -123,7 +124,7 @@ export async function getSentEmails(
   pageSize = 20
 ): Promise<PaginatedResponse<EmailJobRecord>> {
   const where = {
-    status: { in: ['SENT', 'FAILED'] as const },
+    status: { in: [EmailStatus.SENT, EmailStatus.FAILED] },
     ...(userId ? { userId } : {}),
   };
 
