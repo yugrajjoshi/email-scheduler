@@ -271,5 +271,3 @@ npm run dev
 * **Dashboard Web UI**: `http://localhost:5173`
 
 ---
-#   E m a i l - s c h e d u l e r  
- 
