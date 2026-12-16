@@ -1,4 +1,4 @@
-# ReachInbox Full-Stack Email Job Scheduler
+# Email Job Scheduler
 
 A production-grade, distributed email scheduling service and dashboard built for high-throughput, persistent cold outreach with provider throttling, per-sender rate limiting, server restart resilience, and live Slack alerting.
 
